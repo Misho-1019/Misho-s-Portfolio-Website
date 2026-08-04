@@ -1,0 +1,75 @@
+import { SectionLabel } from "./ui/SectionLabel";
+import { Reveal } from "./ui/Reveal";
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  date: string;
+}
+
+interface TestimonialsProps {
+  testimonials: Testimonial[];
+}
+
+export function Stars() {
+  return (
+    <div className="flex gap-1 text-gold">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg
+          key={i}
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export function Testimonials({ testimonials }: TestimonialsProps) {
+  return (
+    <section
+      id="testimonials"
+      className="divider-gold w-full border-t bg-surface/30 py-32"
+    >
+      <div className="mx-auto w-full max-w-[1200px] px-6 md:px-8">
+        <Reveal>
+          <SectionLabel>04. Testimonials</SectionLabel>
+        </Reveal>
+        <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={(i % 2) * 0.15}>
+            <div
+              className="flex flex-col gap-6 border border-outline bg-surface p-8"
+            >
+              <Stars />
+              <p className="font-serif text-2xl italic leading-snug text-cream">
+                &ldquo;{t.quote}&rdquo;
+              </p>
+              <div className="divider-gold mt-auto flex items-center gap-4 border-t pt-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-high font-serif text-lg text-gold">
+                  {t.name.charAt(0)}
+                </div>
+                <div>
+                  <p className="font-sans font-medium text-cream">{t.name}</p>
+                  {t.role && (
+                    <p className="font-serif text-xs uppercase tracking-[0.2em] text-muted">
+                      {t.role}
+                    </p>
+                  )}
+                  <p className="mt-0.5 font-sans text-xs text-gold">{t.date}</p>
+                </div>
+              </div>
+            </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
