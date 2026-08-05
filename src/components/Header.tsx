@@ -17,7 +17,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-gold/20 bg-bg/80 backdrop-blur-md">
-      <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between px-6 md:px-8">
+      <div className="flex h-20 w-full items-center justify-between px-6 md:px-8">
         <Link
           href="#hero"
           onClick={() => setOpen(false)}

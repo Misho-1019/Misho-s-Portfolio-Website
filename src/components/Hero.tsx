@@ -29,27 +29,27 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative mx-auto flex min-h-[90vh] w-full max-w-[1200px] scroll-mt-20 flex-col justify-center px-6 py-24 md:px-8 md:py-32"
+      className="relative flex min-h-[90vh] w-full scroll-mt-20 flex-col justify-center px-6 py-24 md:px-8 md:py-32"
     >
       {/* Code background with parallax */}
       <motion.div
         style={{ y: bgY }}
-        className="absolute inset-0 -z-10 overflow-hidden"
+        className="absolute inset-0 z-0 overflow-hidden"
       >
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-bg via-bg/90 to-bg" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/55 to-bg" />
         <Image
-          src="/code-bg.png"
+          src="/workspace-bg.jpg"
           alt=""
           fill
           sizes="100vw"
           priority
-          className="object-cover opacity-10 blur-sm"
+          className="object-cover opacity-30"
         />
       </motion.div>
 
       <motion.div
         style={{ y: contentY }}
-        className="grid grid-cols-1 items-center gap-12 md:grid-cols-12"
+        className="relative z-10 mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-12 md:grid-cols-12"
       >
         <motion.div
           variants={container}
@@ -106,7 +106,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="mt-24 flex items-center gap-4 font-serif text-xs uppercase tracking-[0.2em] text-muted">
+      <div className="mx-auto mt-24 flex w-full max-w-[1200px] items-center gap-4 font-serif text-xs uppercase tracking-[0.2em] text-muted">
         <span>Scroll</span>
         <motion.svg
           xmlns="http://www.w3.org/2000/svg"
