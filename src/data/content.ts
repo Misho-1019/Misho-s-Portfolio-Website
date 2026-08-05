@@ -12,7 +12,7 @@ export const projects: Project[] = [
     category: "Full-Stack / Nonprofit",
     year: "2026",
     image: "/pawsome.png",
-    href: "https://pawsomeshelter.vercel.app",
+    href: "https://pawsome-shelter.vercel.app/",
     featured: true,
   },
   {
