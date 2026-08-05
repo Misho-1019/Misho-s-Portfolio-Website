@@ -35,7 +35,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <section
       id="testimonials"
-      className="divider-gold w-full border-t bg-surface/30 py-32"
+      className="divider-gold w-full scroll-mt-20 border-t bg-surface/30 py-20 md:py-32"
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-8">
         <Reveal>

@@ -5,7 +5,7 @@ interface FooterProps {
 
 export function Footer({ githubUrl, email }: FooterProps) {
   return (
-    <footer className="w-full border-t border-gold/20 bg-bg py-32">
+    <footer className="w-full border-t border-gold/20 bg-bg py-20 md:py-32">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-8 px-6 md:flex-row md:px-8">
         <div className="font-serif text-2xl font-medium tracking-tighter text-cream">
           Misho

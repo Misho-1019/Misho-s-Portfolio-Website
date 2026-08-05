@@ -23,7 +23,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="divider-gold mx-auto w-full max-w-[1200px] border-t px-6 py-32 md:px-8"
+      className="divider-gold mx-auto w-full max-w-[1200px] scroll-mt-20 border-t px-6 py-20 md:px-8 md:py-32"
     >
       <div className="mb-16">
         <Reveal>

@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative mx-auto flex min-h-[90vh] w-full max-w-[1200px] flex-col justify-center px-6 py-32 md:px-8"
+      className="relative mx-auto flex min-h-[90vh] w-full max-w-[1200px] scroll-mt-20 flex-col justify-center px-6 py-24 md:px-8 md:py-32"
     >
       {/* Code background with parallax */}
       <motion.div
@@ -65,19 +65,19 @@ export function Hero() {
           </motion.p>
           <motion.h1
             variants={item}
-            className="font-serif text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-cream md:text-7xl"
+            className="font-serif text-4xl font-semibold leading-[1.1] tracking-[-0.02em] text-cream sm:text-5xl md:text-7xl"
           >
             Misho <span className="font-medium italic text-gold">Todorov</span>
           </motion.h1>
           <motion.h2
             variants={item}
-            className="border-l border-gold/50 pl-6 font-serif text-3xl font-medium text-muted md:text-4xl"
+            className="border-l border-gold/50 pl-6 font-serif text-2xl font-medium text-muted sm:text-3xl md:text-4xl"
           >
             Full-Stack Web Developer
           </motion.h2>
           <motion.p
             variants={item}
-            className="max-w-xl font-sans text-lg leading-relaxed text-cream/70"
+            className="max-w-xl font-sans text-base leading-relaxed text-cream/70 sm:text-lg"
           >
             Building modern web applications and AI-powered automation.
           </motion.p>

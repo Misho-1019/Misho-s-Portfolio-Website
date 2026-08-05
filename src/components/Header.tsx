@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 
 const links = [
   { label: "About", href: "#about" },
@@ -9,11 +13,14 @@ const links = [
 ];
 
 export function Header() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="fixed top-0 z-50 w-full border-b border-gold/20 bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-20 w-full max-w-[1200px] items-center justify-between px-6 md:px-8">
         <Link
           href="#hero"
+          onClick={() => setOpen(false)}
           className="font-serif text-2xl font-medium tracking-tighter text-cream"
         >
           Misho
@@ -29,29 +36,84 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a
-          href="#contact"
-          className="btn-ghost hidden shrink-0 border border-gold px-6 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold md:inline-flex"
-        >
-          Inquiry
-        </a>
-        <button className="text-gold md:hidden" aria-label="Open menu">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+        <div className="flex items-center gap-4">
+          <a
+            href="#contact"
+            className="btn-ghost hidden shrink-0 border border-gold px-6 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold md:inline-flex"
           >
-            <line x1="4" y1="6" x2="20" y2="6" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="18" x2="20" y2="18" />
-          </svg>
-        </button>
+            Inquiry
+          </a>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="text-gold md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden border-b border-gold/20 bg-bg/95 backdrop-blur-md md:hidden"
+          >
+            <div className="flex flex-col px-6 py-6">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="py-4 font-serif text-lg text-cream transition-colors hover:text-gold"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="btn-ghost mt-4 inline-flex justify-center border border-gold px-6 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+              >
+                Inquiry
+              </a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

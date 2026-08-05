@@ -14,7 +14,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="divider-gold mx-auto w-full max-w-[1200px] border-t px-6 py-32 md:px-8"
+      className="divider-gold mx-auto w-full max-w-[1200px] scroll-mt-20 border-t px-6 py-20 md:px-8 md:py-32"
     >
       <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
         <Reveal className="md:col-span-4">
