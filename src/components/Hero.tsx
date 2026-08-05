@@ -79,7 +79,8 @@ export function Hero() {
             variants={item}
             className="max-w-xl font-sans text-base leading-relaxed text-cream/70 sm:text-lg"
           >
-            Building modern web applications and AI-powered automation.
+            Building modern web applications and AI-powered automation
+            systems.
           </motion.p>
         </motion.div>
 
