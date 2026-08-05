@@ -5,8 +5,16 @@ const skills = [
   "React",
   "Next.js",
   "TypeScript",
+  "JavaScript",
   "Node.js",
-  "React Native",
+  "ExpressJS",
+  "RESTful API",
+  "PostgreSQL",
+  "Automation",
+  "Automated Workflow",
+  "n8n",
+  "ChatGPT API",
+  "Claude API",
   "AI/LLM Integrations",
 ];
 
