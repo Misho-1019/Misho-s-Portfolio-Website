@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { SectionLabel } from "./ui/SectionLabel";
 import { Reveal } from "./ui/Reveal";
+import { AVAILABILITY } from "@/data/content";
 
 interface ContactProps {
   email: string;
@@ -26,6 +28,9 @@ async function fetchWithTimeout(
     clearTimeout(timer);
   }
 }
+
+const floatingLabel =
+  "pointer-events-none absolute left-0 top-8 font-serif text-xs uppercase tracking-[0.2em] text-muted transition-all duration-300 peer-focus:top-0 peer-focus:text-[10px] peer-focus:text-gold peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[10px] peer-[:not(:placeholder-shown)]:text-gold";
 
 export function Contact({ email, upworkUrl }: ContactProps) {
   const [status, setStatus] = useState<Status>("idle");
@@ -96,11 +101,17 @@ export function Contact({ email, upworkUrl }: ContactProps) {
       </Reveal>
       <div className="mt-12 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-8">
         <Reveal className="flex flex-col justify-between">
-          <h2 className="font-serif text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-cream md:text-7xl">
-            Start a
-            <br />
-            Conversation.
-          </h2>
+          <div>
+            <span className="mb-6 inline-flex items-center gap-2 border border-gold/30 bg-gold/5 px-3 py-1.5 font-sans text-xs text-gold">
+              <span className="pulse-dot h-2 w-2 rounded-full bg-gold" />
+              {AVAILABILITY}
+            </span>
+            <h2 className="font-serif text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-cream md:text-7xl">
+              Start a
+              <br />
+              Conversation.
+            </h2>
+          </div>
           <div className="mt-12 flex flex-col gap-6 md:mt-0">
             <a
               href={`mailto:${email}`}
@@ -131,7 +142,37 @@ export function Contact({ email, upworkUrl }: ContactProps) {
             <div className="pointer-events-none absolute -mt-32 -mr-32 top-0 right-0 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
 
             {status === "sent" ? (
-              <div role="status" className="relative z-10 flex flex-col gap-4">
+              <div role="status" className="relative z-10 flex flex-col items-start gap-4">
+                <motion.svg
+                  viewBox="0 0 52 52"
+                  className="h-14 w-14"
+                  aria-hidden="true"
+                >
+                  <motion.circle
+                    cx="26"
+                    cy="26"
+                    r="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    className="text-gold/40"
+                  />
+                  <motion.path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M14 27l8 8 16-16"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.3, delay: 0.4, ease: "easeOut" }}
+                    className="text-gold"
+                  />
+                </motion.svg>
                 <p className="font-serif text-2xl italic text-gold">
                   Thank you — your message has been sent.
                 </p>
@@ -151,13 +192,7 @@ export function Contact({ email, upworkUrl }: ContactProps) {
                 onSubmit={handleSubmit}
                 className="relative z-10 flex flex-col gap-10"
               >
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="name"
-                    className="font-serif text-xs uppercase tracking-[0.2em] text-muted"
-                  >
-                    Name
-                  </label>
+                <div className="relative pt-8">
                   <input
                     id="name"
                     name="name"
@@ -165,17 +200,14 @@ export function Contact({ email, upworkUrl }: ContactProps) {
                     required
                     autoComplete="name"
                     maxLength={100}
-                    placeholder="John Doe"
-                    className="lux-input w-full"
+                    placeholder=" "
+                    className="lux-input peer w-full"
                   />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="email"
-                    className="font-serif text-xs uppercase tracking-[0.2em] text-muted"
-                  >
-                    Email
+                  <label htmlFor="name" className={floatingLabel}>
+                    Name
                   </label>
+                </div>
+                <div className="relative pt-8">
                   <input
                     id="email"
                     name="email"
@@ -183,29 +215,32 @@ export function Contact({ email, upworkUrl }: ContactProps) {
                     required
                     autoComplete="email"
                     maxLength={254}
-                    placeholder="john@company.com"
-                    className="lux-input w-full"
+                    placeholder=" "
+                    className="lux-input peer w-full"
                   />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="message"
-                    className="font-serif text-xs uppercase tracking-[0.2em] text-muted"
-                  >
-                    Project Inquiry
+                  <label htmlFor="email" className={floatingLabel}>
+                    Email
                   </label>
+                </div>
+                <div className="relative pt-8">
                   <textarea
                     id="message"
                     name="message"
                     required
-                    rows={4}
+                    rows={3}
                     maxLength={5000}
-                    placeholder="Tell me about your vision..."
-                    className="lux-input w-full resize-y"
+                    placeholder=" "
+                    className="lux-input peer w-full resize-y"
                   />
+                  <label htmlFor="message" className={floatingLabel}>
+                    Project Inquiry
+                  </label>
                 </div>
 
-                <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <div
+                  className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+                  aria-hidden="true"
+                >
                   <label htmlFor="website">Website</label>
                   <input
                     id="website"

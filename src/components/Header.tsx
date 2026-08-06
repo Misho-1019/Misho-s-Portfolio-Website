@@ -3,19 +3,21 @@
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about", id: "about" },
+  { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Services", href: "#services", id: "services" },
+  { label: "Testimonials", href: "#testimonials", id: "testimonials" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const activeSection = useActiveSection();
 
   useEffect(() => {
     if (!open) return;
@@ -66,15 +68,21 @@ export function Header() {
           Misho
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="nav-link font-serif text-xs uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-gold"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`nav-link font-serif text-xs uppercase tracking-[0.2em] transition-colors duration-300 hover:text-gold ${
+                  isActive ? "text-gold" : "text-muted"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-4">
           <a
@@ -145,7 +153,10 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="py-4 font-serif text-lg text-cream transition-colors hover:text-gold"
+                  aria-current={activeSection === link.id ? "true" : undefined}
+                  className={`py-4 font-serif text-lg transition-colors hover:text-gold ${
+                    activeSection === link.id ? "text-gold" : "text-cream"
+                  }`}
                 >
                   {link.label}
                 </a>

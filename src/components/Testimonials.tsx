@@ -49,13 +49,19 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={(i % 2) * 0.15}>
-            <div
-              className="flex flex-col gap-6 border border-outline bg-surface p-8"
-            >
-              <Stars />
-              <p className="font-serif text-2xl italic leading-snug text-cream">
-                &ldquo;{t.quote}&rdquo;
-              </p>
+              <div className="group flex h-full flex-col gap-6 border border-outline bg-surface p-8 transition-colors duration-300 hover:border-gold/40 hover:shadow-[0_0_40px_-8px_rgba(212,175,55,0.15)]">
+                <div className="flex items-start justify-between">
+                  <Stars />
+                  <span
+                    aria-hidden="true"
+                    className="font-serif text-6xl leading-none text-gold/15 transition-colors duration-300 group-hover:text-gold/30"
+                  >
+                    &ldquo;
+                  </span>
+                </div>
+                <p className="font-serif text-2xl italic leading-snug text-cream">
+                  {t.quote}
+                </p>
               <div className="divider-gold mt-auto flex items-center gap-4 border-t pt-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-high font-serif text-lg text-gold">
                   {t.name.charAt(0) || "?"}

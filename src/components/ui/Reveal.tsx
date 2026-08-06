@@ -2,8 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { motion } from "framer-motion";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
 
 interface RevealProps {
   children: React.ReactNode;

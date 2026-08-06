@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { MotionConfig } from "framer-motion";
+import { UXProviders } from "@/components/ui/UXProviders";
 import "./globals.css";
 
 const inter = Inter({
@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} ${playfair.variable}`}>
-        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+        <UXProviders>{children}</UXProviders>
       </body>
     </html>
   );

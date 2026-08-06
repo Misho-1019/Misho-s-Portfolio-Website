@@ -1,5 +1,8 @@
 import { SectionLabel } from "./ui/SectionLabel";
 import { Reveal } from "./ui/Reveal";
+import { WordReveal } from "./ui/WordReveal";
+import { CountUp } from "./ui/CountUp";
+import { stats } from "@/data/content";
 
 const skills = [
   "React",
@@ -29,11 +32,10 @@ export function About() {
           <SectionLabel>01. The Ethos</SectionLabel>
         </Reveal>
         <div className="flex flex-col gap-8 md:col-span-8">
-          <Reveal delay={0.1}>
-            <h2 className="font-serif text-3xl font-medium text-cream md:text-4xl">
-              Bridging technical architecture with refined aesthetics.
-            </h2>
-          </Reveal>
+          <WordReveal
+            className="font-serif text-3xl font-medium text-cream md:text-4xl"
+            text="Bridging technical architecture with refined aesthetics."
+          />
           <Reveal delay={0.2}>
             <p className="font-sans text-lg leading-relaxed text-cream">
               My approach to software engineering bridges the gap between
@@ -60,6 +62,24 @@ export function About() {
                   </span>
                 );
               })}
+            </div>
+          </Reveal>
+          <Reveal delay={0.4}>
+            <div className="grid grid-cols-2 gap-8 border-t border-gold/20 pt-10 md:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-2">
+                  <span className="font-serif text-4xl font-medium text-gold md:text-5xl">
+                    <CountUp
+                      to={stat.value}
+                      suffix={stat.suffix ?? ""}
+                      prefix={stat.prefix ?? ""}
+                    />
+                  </span>
+                  <span className="font-sans text-xs uppercase tracking-[0.2em] text-muted">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </Reveal>
         </div>

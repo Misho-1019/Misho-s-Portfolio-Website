@@ -4,6 +4,27 @@ import type { Testimonial } from "@/components/Testimonials";
 export const EMAIL = "mikailtorres99@gmail.com";
 export const GITHUB_URL = "https://github.com/Misho-1019";
 export const UPWORK_URL = "https://www.upwork.com/freelancers/~01ec6e1010f8440369";
+export const AVAILABILITY = "Available for new projects";
+
+export const heroRoles = [
+  "Full-Stack Web Developer",
+  "AI Automation Specialist",
+  "Product Builder",
+];
+
+export interface Stat {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+}
+
+export const stats: Stat[] = [
+  { value: 5, suffix: "+", label: "Projects shipped" },
+  { value: 4, suffix: "+", label: "Happy clients" },
+  { value: 3, suffix: "+", label: "AI automations built" },
+  { value: 14, suffix: "+", label: "Technologies mastered" },
+];
 
 export const projects: Project[] = [
   {
@@ -14,6 +35,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "/pawsome.webp",
     href: "https://pawsome-shelter.vercel.app/",
+    tags: ["Full-Stack", "AI"],
     featured: true,
   },
   {
@@ -24,6 +46,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "/tripwise.webp",
     href: "https://github.com/Misho-1019/Tripwise-App",
+    tags: ["Mobile", "AI"],
   },
   {
     title: "Roast & Ritual",
@@ -33,6 +56,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "/roast-ritual.webp",
     href: "https://roast-ritual-client.vercel.app",
+    tags: ["E-Commerce", "AI"],
   },
   {
     title: "Stamford Bridge Tour Booking",
@@ -42,6 +66,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "/stamford-bridge.webp",
     href: "https://stamford-bridge-tour.vercel.app",
+    tags: ["Full-Stack"],
   },
   {
     title: "Cadastral Document Automation",
@@ -51,6 +76,7 @@ export const projects: Project[] = [
     year: "2026",
     image: "/cadastral.webp",
     href: "https://cadastral-doc-automation.vercel.app",
+    tags: ["AI"],
   },
 ];
 

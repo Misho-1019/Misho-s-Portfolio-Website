@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
   type Variants,
 } from "framer-motion";
-import { UPWORK_URL } from "@/data/content";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+import { EASE } from "@/lib/motion";
+import { AVAILABILITY, UPWORK_URL, heroRoles } from "@/data/content";
+import { Magnetic } from "./ui/Magnetic";
 
 const container: Variants = {
   hidden: {},
@@ -28,11 +30,64 @@ const item: Variants = {
   },
 };
 
+function TerminalCard() {
+  const reduce = useReducedMotion();
+  const lines = [
+    "$ npm run automate",
+    "✓ workflows online",
+    "$ ai.bridge('client')",
+    "✓ response 128ms",
+  ];
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return;
+    const timer = setInterval(
+      () => setCount((c) => (c >= lines.length ? 0 : c + 1)),
+      2000,
+    );
+    return () => clearInterval(timer);
+  }, [reduce, lines.length]);
+
+  if (reduce) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute right-10 bottom-20 z-[1] hidden opacity-50 2xl:block"
+    >
+      <div className="w-64 border border-outline/60 bg-ink/80 px-5 py-4 font-mono text-[11px] leading-relaxed text-cream/60 backdrop-blur-sm">
+        <div className="mb-2 flex gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-red-400/60" />
+          <span className="h-2 w-2 rounded-full bg-gold/60" />
+          <span className="h-2 w-2 rounded-full bg-green-400/60" />
+        </div>
+        {lines.slice(0, count).map((line, i) => (
+          <p key={i} className={line.startsWith("$") ? "text-gold/70" : ""}>
+            {line}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const bgY = useTransform(scrollY, [0, 800], reduceMotion ? [0, 0] : [0, 120]);
   const contentY = useTransform(scrollY, [0, 800], reduceMotion ? [0, 0] : [0, -40]);
+
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = setInterval(
+      () => setRoleIndex((i) => (i + 1) % heroRoles.length),
+      2800,
+    );
+    return () => clearInterval(timer);
+  }, [reduceMotion]);
 
   return (
     <section
@@ -40,10 +95,7 @@ export function Hero() {
       className="relative flex min-h-[90vh] w-full scroll-mt-20 flex-col justify-center px-6 py-24 md:px-8 md:py-32"
     >
       {/* Code background with parallax */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 z-0 overflow-hidden"
-      >
+      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/55 to-bg" />
         <Image
           src="/workspace-bg.jpg"
@@ -54,6 +106,8 @@ export function Hero() {
           className="object-cover opacity-30"
         />
       </motion.div>
+
+      <TerminalCard />
 
       <motion.div
         style={{ y: contentY }}
@@ -75,36 +129,56 @@ export function Hero() {
             variants={item}
             className="font-serif text-4xl font-semibold leading-[1.1] tracking-[-0.02em] text-cream sm:text-5xl md:text-7xl"
           >
-            Misho <span className="font-medium italic text-gold">Todorov</span>
+            Misho{" "}
+            <span className="text-shimmer font-medium italic">Todorov</span>
           </motion.h1>
           <motion.h2
             variants={item}
             className="border-l border-gold/50 pl-6 font-serif text-2xl font-medium text-muted sm:text-3xl md:text-4xl"
           >
-            Full-Stack Web Developer
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={roleIndex}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="inline-block"
+              >
+                {heroRoles[roleIndex]}
+              </motion.span>
+            </AnimatePresence>
           </motion.h2>
           <motion.p
             variants={item}
             className="max-w-xl font-sans text-base leading-relaxed text-cream/70 sm:text-lg"
           >
-            Building modern web applications and AI-powered automation
-            systems.
+            Building modern web applications and AI-powered automation systems.
           </motion.p>
-          <motion.div variants={item} className="flex flex-wrap items-center gap-4">
-            <a
-              href={UPWORK_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-ghost border border-gold px-7 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
-            >
-              Hire Me on Upwork
-            </a>
+          <motion.div variants={item} className="flex flex-wrap items-center gap-5">
+            <Magnetic>
+              <a
+                href={UPWORK_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost inline-flex border border-gold px-7 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+              >
+                Hire Me on Upwork
+              </a>
+            </Magnetic>
             <a
               href="#contact"
               className="border-b border-gold/50 pb-1 font-serif text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold"
             >
               Start a Conversation
             </a>
+          </motion.div>
+          <motion.div
+            variants={item}
+            className="flex items-center gap-2 font-sans text-xs text-muted"
+          >
+            <span className="pulse-dot h-2 w-2 rounded-full bg-gold" />
+            {AVAILABILITY}
           </motion.div>
         </motion.div>
 
