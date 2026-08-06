@@ -30,9 +30,9 @@ export function About() {
         </Reveal>
         <div className="flex flex-col gap-8 md:col-span-8">
           <Reveal delay={0.1}>
-            <h3 className="font-serif text-3xl font-medium text-cream md:text-4xl">
+            <h2 className="font-serif text-3xl font-medium text-cream md:text-4xl">
               Bridging technical architecture with refined aesthetics.
-            </h3>
+            </h2>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="font-sans text-lg leading-relaxed text-cream">
@@ -45,21 +45,21 @@ export function About() {
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-4 flex flex-wrap gap-4">
-            {skills.map((skill) => {
-              const isGold = skill === "AI/LLM Integrations";
-              return (
-                <span
-                  key={skill}
-                  className={
-                    isGold
-                      ? "border border-gold/30 bg-gold/5 px-4 py-2 font-serif text-xs uppercase tracking-[0.2em] text-gold"
-                      : "border border-outline bg-surface px-4 py-2 font-serif text-xs uppercase tracking-[0.2em] text-muted"
-                  }
-                >
-                  {skill}
-                </span>
-              );
-            })}
+              {skills.map((skill) => {
+                const isGold = skill === "AI/LLM Integrations";
+                return (
+                  <span
+                    key={skill}
+                    className={
+                      isGold
+                        ? "border border-gold/30 bg-gold/5 px-4 py-2 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+                        : "border border-outline bg-surface px-4 py-2 font-serif text-xs uppercase tracking-[0.2em] text-muted"
+                    }
+                  >
+                    {skill}
+                  </span>
+                );
+              })}
             </div>
           </Reveal>
         </div>

@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform, type Variants } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+import { UPWORK_URL } from "@/data/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -22,9 +29,10 @@ const item: Variants = {
 };
 
 export function Hero() {
+  const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const bgY = useTransform(scrollY, [0, 800], [0, 120]);
-  const contentY = useTransform(scrollY, [0, 800], [0, -40]);
+  const bgY = useTransform(scrollY, [0, 800], reduceMotion ? [0, 0] : [0, 120]);
+  const contentY = useTransform(scrollY, [0, 800], reduceMotion ? [0, 0] : [0, -40]);
 
   return (
     <section
@@ -82,6 +90,22 @@ export function Hero() {
             Building modern web applications and AI-powered automation
             systems.
           </motion.p>
+          <motion.div variants={item} className="flex flex-wrap items-center gap-4">
+            <a
+              href={UPWORK_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost border border-gold px-7 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+            >
+              Hire Me on Upwork
+            </a>
+            <a
+              href="#contact"
+              className="border-b border-gold/50 pb-1 font-serif text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold"
+            >
+              Start a Conversation
+            </a>
+          </motion.div>
         </motion.div>
 
         <motion.div
@@ -96,7 +120,7 @@ export function Hero() {
             className="profile-glow relative h-64 w-64 rounded-full bg-gradient-to-br from-gold/80 to-gold/10 p-[1px] md:h-96 md:w-96"
           >
             <Image
-              src="/profile.jpg"
+              src="/profile.webp"
               alt="Misho Todorov"
               fill
               sizes="(max-width: 768px) 256px, 384px"
@@ -119,8 +143,13 @@ export function Hero() {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          aria-hidden="true"
+          animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }
+          }
         >
           <line x1="12" y1="5" x2="12" y2="19" />
           <polyline points="19 12 12 19 5 12" />

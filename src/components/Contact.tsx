@@ -1,40 +1,74 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SectionLabel } from "./ui/SectionLabel";
 import { Reveal } from "./ui/Reveal";
 
 interface ContactProps {
   email: string;
+  upworkUrl?: string;
 }
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function Contact({ email }: ContactProps) {
+const FETCH_TIMEOUT_MS = 15000;
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function Contact({ email, upworkUrl }: ContactProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const submittingRef = useRef(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending" || submittingRef.current) return;
+
     const form = event.currentTarget;
     const data = new FormData(form);
+
+    const website = data.get("website");
+    if (typeof website === "string" && website.length > 0) {
+      setStatus("sent");
+      form.reset();
+      return;
+    }
+
+    submittingRef.current = true;
     setStatus("sending");
     setError("");
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-        }),
-      });
+      const res = await fetchWithTimeout(
+        "/api/contact",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: String(data.get("name") ?? ""),
+            email: String(data.get("email") ?? ""),
+            message: String(data.get("message") ?? ""),
+            website,
+          }),
+        },
+        FETCH_TIMEOUT_MS,
+      );
 
       const result = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
+      if (!res.ok || result.success !== true) {
         throw new Error(result.error ?? "Something went wrong.");
       }
 
@@ -43,10 +77,12 @@ export function Contact({ email }: ContactProps) {
     } catch (err) {
       setStatus("error");
       setError(
-        err instanceof Error
+        err instanceof Error && err.name !== "AbortError"
           ? err.message
-          : "Something went wrong. Please try again.",
+          : "The request timed out. Please try again.",
       );
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -65,13 +101,28 @@ export function Contact({ email }: ContactProps) {
             <br />
             Conversation.
           </h2>
-          <div className="mt-12 md:mt-0">
+          <div className="mt-12 flex flex-col gap-6 md:mt-0">
             <a
               href={`mailto:${email}`}
               className="inline-block border-b border-gold pb-1 font-sans text-lg text-cream transition-colors hover:text-gold"
             >
               {email}
             </a>
+            {upworkUrl && (
+              <div className="flex flex-col gap-2">
+                <p className="font-sans text-sm text-muted">
+                  Prefer a marketplace? Find me on Upwork:
+                </p>
+                <a
+                  href={upworkUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-ghost inline-flex self-start border border-gold px-6 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+                >
+                  Hire Me on Upwork
+                </a>
+              </div>
+            )}
           </div>
         </Reveal>
 
@@ -80,13 +131,20 @@ export function Contact({ email }: ContactProps) {
             <div className="pointer-events-none absolute -mt-32 -mr-32 top-0 right-0 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
 
             {status === "sent" ? (
-              <div className="relative z-10 flex flex-col gap-4">
+              <div role="status" className="relative z-10 flex flex-col gap-4">
                 <p className="font-serif text-2xl italic text-gold">
                   Thank you — your message has been sent.
                 </p>
                 <p className="font-sans text-base text-muted">
                   I&apos;ll get back to you shortly.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="btn-ghost mt-2 self-start border border-gold px-6 py-3 font-serif text-xs uppercase tracking-[0.2em] text-gold"
+                >
+                  Send another message
+                </button>
               </div>
             ) : (
               <form
@@ -105,6 +163,8 @@ export function Contact({ email }: ContactProps) {
                     name="name"
                     type="text"
                     required
+                    autoComplete="name"
+                    maxLength={100}
                     placeholder="John Doe"
                     className="lux-input w-full"
                   />
@@ -121,6 +181,8 @@ export function Contact({ email }: ContactProps) {
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    maxLength={254}
                     placeholder="john@company.com"
                     className="lux-input w-full"
                   />
@@ -136,19 +198,34 @@ export function Contact({ email }: ContactProps) {
                     id="message"
                     name="message"
                     required
-                    rows={3}
+                    rows={4}
+                    maxLength={5000}
                     placeholder="Tell me about your vision..."
-                    className="lux-input w-full resize-none"
+                    className="lux-input w-full resize-y"
+                  />
+                </div>
+
+                <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
                   />
                 </div>
 
                 {status === "error" && (
-                  <p className="font-sans text-sm text-red-400">{error}</p>
+                  <p role="alert" className="font-sans text-sm text-red-400">
+                    {error}
+                  </p>
                 )}
 
                 <button
                   type="submit"
                   disabled={status === "sending"}
+                  aria-busy={status === "sending"}
                   className="btn-ghost mt-4 self-start border border-gold px-8 py-4 font-serif text-xs uppercase tracking-[0.2em] text-gold disabled:opacity-50"
                 >
                   {status === "sending" ? "Sending..." : "Submit Inquiry"}

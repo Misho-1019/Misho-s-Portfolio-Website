@@ -20,13 +20,15 @@ interface ProjectsProps {
 }
 
 export function Projects({ projects }: ProjectsProps) {
+  if (projects.length === 0) return null;
+
   const featured = projects.find((p) => p.featured) ?? projects[0];
   const rest = projects.filter((p) => p !== featured);
 
   return (
     <section
       id="projects"
-      className="divider-gold w-full scroll-mt-20 border-t bg-surface-dim bg-surface/30 py-20 md:py-32"
+      className="divider-gold w-full scroll-mt-20 border-t bg-surface/30 py-20 md:py-32"
     >
       <div className="mx-auto mb-16 w-full max-w-[1200px] px-6 md:px-8">
         <Reveal>
@@ -46,7 +48,7 @@ export function Projects({ projects }: ProjectsProps) {
           className="group cursor-pointer"
         >
           <a href={featured.href} target="_blank" rel="noreferrer" className="block">
-            <div className="project-img-wrapper relative mb-6 aspect-[4/3] w-full overflow-hidden border border-outline bg-surface sm:aspect-[16/10] md:aspect-[1.79]">
+            <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden border border-outline bg-surface sm:aspect-[16/10] md:aspect-[1.79]">
               <Image
                 src={featured.image}
                 alt={featured.title}
@@ -69,6 +71,7 @@ export function Projects({ projects }: ProjectsProps) {
               </div>
               <span className="mt-1 shrink-0 text-muted transition-colors group-hover:text-gold">
                 <svg
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   width="24"
                   height="24"
@@ -97,7 +100,7 @@ export function Projects({ projects }: ProjectsProps) {
             className="group cursor-pointer"
           >
             <a href={project.href} target="_blank" rel="noreferrer" className="block">
-              <div className="project-img-wrapper relative mb-6 aspect-[4/3] w-full overflow-hidden border border-outline bg-surface md:aspect-[1.79]">
+              <div className="relative mb-6 aspect-[4/3] w-full overflow-hidden border border-outline bg-surface md:aspect-[1.79]">
                 <Image
                   src={project.image}
                   alt={project.title}

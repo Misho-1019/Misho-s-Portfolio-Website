@@ -8,16 +8,12 @@
   --color-ink: #0e0e0e;
   --color-cream: #e5e2e1;
   --color-muted: #d0c5af;
-  --color-outline: #4d4635;
+  --color-outline: #6b6150;
   --color-gold: #d4af37;
   --color-gold-light: #f2ca50;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
-
-  --container-max: 1200px;
-  --gutter: 32px;
-  --section-padding: 128px;
 }
 
 html,
@@ -35,6 +31,13 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 1px;
 }
 
 /* Subtle film-grain overlay */
@@ -63,7 +66,8 @@ body {
   transition: all 0.3s ease;
   transform: translateX(-50%);
 }
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
   width: 100%;
 }
 
@@ -83,10 +87,12 @@ body {
   transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
   z-index: -1;
 }
-.btn-ghost:hover::before {
+.btn-ghost:hover::before,
+.btn-ghost:focus-visible::before {
   transform: scaleY(1);
 }
-.btn-ghost:hover {
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
   color: #131313;
 }
 
@@ -110,9 +116,14 @@ body {
   border-bottom-color: var(--color-gold);
   box-shadow: none;
 }
+.lux-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+  box-shadow: inset 0 -2px 0 0 var(--color-gold);
+}
 .lux-input::placeholder {
   color: var(--color-muted);
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 /* Gold-tinted divider */
@@ -123,4 +134,16 @@ body {
 ::selection {
   background: var(--color-gold);
   color: #131313;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .noise-bg::after,
+  .btn-ghost::before,
+  .nav-link::after {
+    transition: none;
+  }
 }

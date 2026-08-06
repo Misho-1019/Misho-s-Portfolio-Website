@@ -3,6 +3,7 @@ import type { Testimonial } from "@/components/Testimonials";
 
 export const EMAIL = "mikailtorres99@gmail.com";
 export const GITHUB_URL = "https://github.com/Misho-1019";
+export const UPWORK_URL = "https://www.upwork.com/freelancers/~01ec6e1010f8440369";
 
 export const projects: Project[] = [
   {
@@ -11,7 +12,7 @@ export const projects: Project[] = [
       "Full-stack dog shelter platform managing listings, adoption inquiries, donations, volunteer applications and newsletters — with Stripe + PayPal payments and email automation.",
     category: "Full-Stack / Nonprofit",
     year: "2026",
-    image: "/pawsome.png",
+    image: "/pawsome.webp",
     href: "https://pawsome-shelter.vercel.app/",
     featured: true,
   },
@@ -21,8 +22,8 @@ export const projects: Project[] = [
       "AI-powered mobile travel app with itinerary generation, real-time trip collaboration, budget tracking and interactive maps.",
     category: "Mobile / AI",
     year: "2026",
-    image: "/tripwise.png",
-    href: "https://tripwise-app.fly.dev/api/health",
+    image: "/tripwise.webp",
+    href: "https://github.com/Misho-1019/Tripwise-App",
   },
   {
     title: "Roast & Ritual",
@@ -30,7 +31,7 @@ export const projects: Project[] = [
       "Coffee e-commerce with AI Q&A, RAG semantic search, real-time inventory, Stripe payments and scheduled background jobs.",
     category: "E-Commerce / AI",
     year: "2026",
-    image: "/roast-ritual.png",
+    image: "/roast-ritual.webp",
     href: "https://roast-ritual-client.vercel.app",
   },
   {
@@ -39,7 +40,7 @@ export const projects: Project[] = [
       "Stadium tour booking system with ticket selection, Stripe Checkout, PDF ticket generation and analytics dashboards.",
     category: "Full-Stack / Booking",
     year: "2026",
-    image: "/stamford-bridge.png",
+    image: "/stamford-bridge.webp",
     href: "https://stamford-bridge-tour.vercel.app",
   },
   {
@@ -48,7 +49,7 @@ export const projects: Project[] = [
       "AI application that extracts data from Bulgarian cadastral PDFs and generates professional legal property descriptions.",
     category: "AI / Document Processing",
     year: "2026",
-    image: "/cadastral.png",
+    image: "/cadastral.webp",
     href: "https://cadastral-doc-automation.vercel.app",
   },
 ];
@@ -60,6 +61,7 @@ export const testimonials: Testimonial[] = [
     name: "Hristo Z.",
     role: "Agency owner",
     date: "Apr 2026 · Verified",
+    href: UPWORK_URL,
   },
   {
     quote:
@@ -67,6 +69,7 @@ export const testimonials: Testimonial[] = [
     name: "Emil M.",
     role: "AUBG Alumnus",
     date: "Mar 2026 · Verified",
+    href: UPWORK_URL,
   },
   {
     quote:
@@ -74,11 +77,14 @@ export const testimonials: Testimonial[] = [
     name: "Victor P.",
     role: "A1 Group Business Services Engineer",
     date: "Mar 2026 · Verified",
+    href: UPWORK_URL,
   },
   {
     quote:
       "I reached out to Misho when I was stuck trying to deploy my app on Vercel and Render. He quickly found what was wrong and got everything connected and running properly. The whole process felt much less stressful once he was involved.",
     name: "Filip A.",
+    role: "Solo Founder",
     date: "Mar 2026 · Verified",
+    href: UPWORK_URL,
   },
 ];

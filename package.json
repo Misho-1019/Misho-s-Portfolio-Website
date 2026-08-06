@@ -1,24 +1,35 @@
 {
   "name": "misho-s-portfolio-website",
   "version": "1.0.0",
-  "description": "Professional portfolio website",
+  "description": "Single-page portfolio for Misho Todorov — full-stack web developer specializing in web applications and AI automation. Built with Next.js, React, Tailwind CSS, and Framer Motion.",
   "scripts": {
-    "dev": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\" && next dev",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Misho-1019/Misho-s-Portfolio-Website.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "portfolio",
+    "tailwindcss",
+    "framer-motion"
+  ],
+  "author": {
+    "name": "Mihail Todorov",
+    "url": "https://github.com/Misho-1019"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Misho-1019/Misho-s-Portfolio-Website/issues"
   },
-  "homepage": "https://github.com/Misho-1019/Misho-s-Portfolio-Website#readme",
+  "homepage": "https://misho-portfolio.vercel.app",
   "dependencies": {
     "framer-motion": "^12.43.0",
     "next": "^16.2.12",

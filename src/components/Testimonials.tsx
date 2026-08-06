@@ -6,6 +6,7 @@ export interface Testimonial {
   name: string;
   role?: string;
   date: string;
+  href?: string;
 }
 
 interface TestimonialsProps {
@@ -14,7 +15,7 @@ interface TestimonialsProps {
 
 export function Stars() {
   return (
-    <div className="flex gap-1 text-gold">
+    <div aria-hidden="true" className="flex gap-1 text-gold">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
@@ -32,6 +33,8 @@ export function Stars() {
 }
 
 export function Testimonials({ testimonials }: TestimonialsProps) {
+  if (testimonials.length === 0) return null;
+
   return (
     <section
       id="testimonials"
@@ -39,7 +42,9 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-8">
         <Reveal>
-          <SectionLabel>04. Testimonials</SectionLabel>
+          <h2 className="font-serif uppercase tracking-[0.2em] text-gold">
+            <SectionLabel>04. Testimonials</SectionLabel>
+          </h2>
         </Reveal>
         <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
           {testimonials.map((t, i) => (
@@ -53,7 +58,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
               </p>
               <div className="divider-gold mt-auto flex items-center gap-4 border-t pt-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-high font-serif text-lg text-gold">
-                  {t.name.charAt(0)}
+                  {t.name.charAt(0) || "?"}
                 </div>
                 <div>
                   <p className="font-sans font-medium text-cream">{t.name}</p>
@@ -62,7 +67,35 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
                       {t.role}
                     </p>
                   )}
-                  <p className="mt-0.5 font-sans text-xs text-gold">{t.date}</p>
+                  <p className="mt-0.5 font-sans text-xs text-gold">
+                    {t.href ? (
+                      <a
+                        href={t.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 border-b border-gold/40 transition-colors hover:text-gold-light"
+                      >
+                        {t.date}
+                        <svg
+                          aria-hidden="true"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="10"
+                          height="10"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    ) : (
+                      t.date
+                    )}
+                  </p>
                 </div>
               </div>
             </div>
