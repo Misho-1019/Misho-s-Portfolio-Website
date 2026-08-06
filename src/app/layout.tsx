@@ -60,7 +60,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${playfair.variable}`}>
+      {/* suppressHydrationWarning: browser extensions inject attributes (e.g.
+          data-smart-converter-loaded) into <body> before hydration, which is
+          a benign, documented cause of hydration mismatches. */}
+      <body className={`${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
         <UXProviders>{children}</UXProviders>
       </body>
     </html>
