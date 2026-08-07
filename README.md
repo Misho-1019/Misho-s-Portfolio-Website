@@ -2,6 +2,8 @@
 
 Single-page portfolio for [Misho Todorov](https://misho-s-portfolio-website.vercel.app), a full-stack web developer specializing in web applications and AI-powered automation.
 
+**Live site:** [https://misho-s-portfolio-website.vercel.app](https://misho-s-portfolio-website.vercel.app)
+
 Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**. The contact form sends email through **Resend**.
 
 ## Getting started
@@ -40,5 +42,7 @@ Copy `.env.example` to `.env.local` and fill in your values:
 - `public/` — static images (optimized WebP)
 
 ## Deployment
+
+**Live:** https://misho-s-portfolio-website.vercel.app
 
 Deploy to [Vercel](https://vercel.com/new) — import the repo, add your env vars, done. The site URL is used for SEO metadata in `src/app/layout.tsx` and `src/app/sitemap.ts`.
