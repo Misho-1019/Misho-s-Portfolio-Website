@@ -29,7 +29,7 @@
   "bugs": {
     "url": "https://github.com/Misho-1019/Misho-s-Portfolio-Website/issues"
   },
-  "homepage": "https://misho-portfolio.vercel.app",
+  "homepage": "https://misho-s-portfolio-website.vercel.app",
   "dependencies": {
     "framer-motion": "^12.43.0",
     "next": "^16.2.12",

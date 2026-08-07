@@ -7,8 +7,9 @@ import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { EMAIL, GITHUB_URL, UPWORK_URL, projects, testimonials } from "@/data/content";
+import { SITE_URL } from "@/lib/site";
 
-const siteUrl = "https://misho-portfolio.vercel.app";
+const siteUrl = SITE_URL;
 
 const jsonLd = {
   "@context": "https://schema.org",

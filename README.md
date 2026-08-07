@@ -1,6 +1,6 @@
 # Misho Todorov — Portfolio Website
 
-Single-page portfolio for [Misho Todorov](https://misho-portfolio.vercel.app), a full-stack web developer specializing in web applications and AI-powered automation.
+Single-page portfolio for [Misho Todorov](https://misho-s-portfolio-website.vercel.app), a full-stack web developer specializing in web applications and AI-powered automation.
 
 Built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**. The contact form sends email through **Resend**.
 
